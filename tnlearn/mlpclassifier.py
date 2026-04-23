@@ -123,26 +123,7 @@ class MLPClassifier(BaseModel):
         Args:
             gpu: GPU ID.
         """
-        # If gpu is None, return CPU as device
-        if gpu is None:
-            return torch.device("cpu")
-        # Check if CUDA is available, raise an error if it's not
-        if not torch.cuda.is_available():
-            raise ValueError("CUDA is not available. Training will default to CPU.")
-        # If gpu is an integer, return the corresponding CUDA device
-        if isinstance(gpu, int):
-            cuda_device = f'cuda:{gpu}'
-            return torch.device(cuda_device)
-        # If gpu is a list or tuple, validate each element as a valid GPU index
-        elif isinstance(gpu, (list, tuple)):
-            for g in gpu:
-                if not isinstance(g, int) or g >= torch.cuda.device_count():
-                    raise ValueError(f"Invalid GPU index {g}")
-            # Return the list of GPU indices, which will be used in DataParallel later
-            return gpu
-        # Raise an error for an invalid 'gpu' parameter
-        else:
-            raise ValueError("Invalid 'gpu' parameter. It should be None, an integer, or a list/tuple of integers.")
+        pass
 
     def build_model(self, input_dim, output_dim):
         r"""Constructs the neural network model based on the specified architecture.
@@ -386,5 +367,4 @@ class MLPClassifier(BaseModel):
 
     def count_param(self):
         r"""Print the network structure and output the number of network parameters."""
-
-        summary(self.net, input_size=(self.batch_size, 1, self.X.shape[0], self.input_dim))
+        pass

@@ -123,23 +123,7 @@ class MLPRegressor(BaseModel1):
         Args:
             gpu: GPU ID.
         """
-        # If GPU is not specified, use CPU for training
-        if gpu is None:
-            return torch.device("cpu")
-        if not torch.cuda.is_available():
-            raise ValueError("CUDA is not available. Training will default to CPU.")
-        # Select specific GPU if an integer index is provided
-        if isinstance(gpu, int):
-            cuda_device = f'cuda:{gpu}'
-            return torch.device(cuda_device)
-        # If a list or tuple is provided, ensure all indexes are valid and return the GPU list
-        elif isinstance(gpu, (list, tuple)):
-            for g in gpu:
-                if not isinstance(g, int) or g >= torch.cuda.device_count():
-                    raise ValueError(f"Invalid GPU index {g}")
-            return gpu  # Return the list of GPU indexes for DataParallel use
-        else:
-            raise ValueError("Invalid 'gpu' parameter. It should be None, an integer, or a list/tuple of integers.")
+        pass
 
     def build_model(self, input_dim, output_dim):
         r"""Constructs the neural network model based on the specified architecture.
@@ -354,5 +338,4 @@ class MLPRegressor(BaseModel1):
 
     def count_param(self):
         r"""Print the network structure and output the number of network parameters."""
-
-        summary(self.net, input_size=(self.batch_size, 1, 10, self.input_dim))
+        pass

@@ -251,9 +251,7 @@ class VecSymRegressor:
         Returns:
             The number of nodes in a given tree structure
         """
-        if "children" not in x:
-            return 1
-        return sum([self.node_count(c) for c in x["children"]])
+        pass
 
     # Calculates mean squared error (MSE) as fitness metric
     def compute_fitness(self, func, pred, label):

@@ -22,48 +22,11 @@ class TN_layer(nn.Module):
         self.reset_parameters()
 
     def reset_parameters(self):
-        for weight in self.poly_weights:
-            nn.init.kaiming_uniform_(weight, a=math.sqrt(5))
-
-        for weight in self.sine_weights:
-            nn.init.kaiming_uniform_(weight, a=math.sqrt(5))
-            
-        if self.bias is not None:
-            fan_in = self.in_features
-            bound = 1 / math.sqrt(fan_in) if fan_in > 0 else 0
-            nn.init.uniform_(self.bias, -bound, bound)
+        pass
 
     def _parse_expression(self, expression):
         """Parse a symbolic expression to extract polynomial and sine terms."""
-        x = symbols('x')
-        expression = expression.replace('@', '*')       
-        expr = sympify(expression)
-        sine_terms = []
-        poly_expr = expr
-        
-        if 'sin' in expression:
-            for term in expr.as_ordered_terms():
-                if sin(x) in term.atoms(sin):
-                    coeff = term / sin(x)
-                    sine_terms.append({'coefficient': float(coeff), 'function': 'sin'})
-                    poly_expr = poly_expr - term
-
-        try:
-            poly = Poly(poly_expr, x)
-            coeffs = poly.all_coeffs()
-            degrees = list(reversed(range(poly.degree() + 1))) 
-            
-            poly_terms = []
-            for coeff, exponent in zip(coeffs, degrees):
-                coefficient = float(coeff)
-                poly_terms.append({'coefficient': coefficient, 'exponent': exponent})
-        except:
-            if poly_expr.is_constant():
-                poly_terms = [{'coefficient': float(poly_expr), 'exponent': 0}]
-            else:
-                poly_terms = []
-        
-        return poly_terms, sine_terms
+        pass
 
     def forward(self, x):
         result = 0

@@ -61,16 +61,7 @@ class CustomNeuronLayer(nn.Module):
 
     def reset_parameters(self) -> None:
         r"""Resets the layer's parameters by initializing weights and bias."""
-
-        # Initialize weights using Kaiming uniform initialization
-        for i in range(self.number):
-            exec('init.kaiming_uniform_(self.weight{}, a=math.sqrt(5))'.format(i))
-
-        # Initialize bias with uniform distribution if bias is not None
-        if self.bias is not None:
-            fan_in, _ = init._calculate_fan_in_and_fan_out(self.weight0)
-            bound = 1 / math.sqrt(fan_in) if fan_in > 0 else 0
-            init.uniform_(self.bias, -bound, bound)
+        pass
 
     def xdata(self):
         r"""Extract data terms from the symbolic expression."""

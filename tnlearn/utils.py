@@ -35,4 +35,4 @@ class MyData(Dataset):
 
     def get_tensors(self):
         # Return all images and labels as tensor batches
-        return torch.Tensor([self.pics]), torch.Tensor(self.labels)
+        pass
